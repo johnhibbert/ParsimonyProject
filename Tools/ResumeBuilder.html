@@ -8,7 +8,7 @@
 	<h2>Resume Builder</h2>
 	
 	<div id='explanation'>This tool will generate some <a href="https://en.wikipedia.org/wiki/TeX">TeX typesetting</a> that can be used to create a fancy resume based on the template used here. <a href="https://github.com/johnhibbert/Resume">https://github.com/johnhibbert/Resume</a> </div>
-	<div id='explanation2'><i>Note:</i> You will need an outside program to process that TeX into an actual document. </div>
+	<div id='explanation2'><i>Note:</i> You will need an outside program to process that TeX into an actual document. (Currently, I've using 	<a href="https://www.xm1math.net/texmaker/">Texmaker</a>.)</div>
 	<br/>
 
 	<!-- HEADER -->
@@ -185,9 +185,9 @@
 		function getTexOutput() {
 			let output = tex_Boilerplate();
 			
-			output += writeCommentLine("----------");
+			output += writeCommentLine("");
 			output += writeCommentLine("RESUME STARTS HERE");
-			output += writeCommentLine("----------");
+			output += writeCommentLine("");
 
 			output += tex_BeginBracketedType('document');
 			output += tex_EndLine();
@@ -475,9 +475,22 @@
 			return tex_Line(tex_SetMisc(`section{`+ sectionName + `}`));
 		}
 		
+		const totalCommentLength = 80;
+		const commentChar = "-";
+
 		function writeCommentLine(comment)
 		{
-			return tex_Line("%----------" + comment + "----------");
+			let commentLength = comment.length;
+
+			let half = (totalCommentLength - commentLength) / 2;
+
+			let front = Math.floor(half) - 1;  //-1 because of the %
+			let back = Math.ceil(half);
+
+			let frontChars = commentChar.repeat(front);
+			let backChars = commentChar.repeat(back);
+
+			return tex_Line(`%${frontChars + comment + backChars}`)
 		}
 		
 		function writeFourPartSubheading(topLeft, topRight, bottomLeft, bottomRight)
@@ -633,7 +646,7 @@
 		{
 			//This is the top-level boilerplate code used by the template.
 			return `
-%-------------------------
+%-------------------------------------------------------------------------------
 % Resume in LaTeX
 % 
 % This resume was made with the ResumeBuilder written by John Hibbert:
@@ -644,7 +657,7 @@
 %    https://github.com/sb2nov/resume
 %
 % License : MIT
-%------------------------
+%-------------------------------------------------------------------------------
 
 \\documentclass[letterpaper,11pt]{article}
 
@@ -688,7 +701,7 @@
 % Ensure that generate pdf is machine readable/ATS parsable
 \\pdfgentounicode=1
 
-%-------------------------
+%-------------------------------------------------------------------------------
 % Custom commands
 \\newcommand{\\resumeItem}[1]{
   \\item\\small{
